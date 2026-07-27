@@ -137,11 +137,43 @@
 
     function shorten(addr) { return addr ? addr.slice(0, 4) + '..' + addr.slice(-4) : ''; }
 
-    function rebuild(activity, volboard, lifetime) {
+    // apiStats = response from wavewarz.info/api/public/stats (no-auth, CORS-open, 60s cache)
+    function rebuild(activity, volboard, lifetime, apiStats) {
       var f = [];
-      if (lifetime && lifetime.lifetime_sol) {
-        f.push({ v: (lifetime.approx ? '' : '') + Math.round(lifetime.lifetime_sol) + '+ SOL', t: 'total traded since May 2025' });
+      var battleCount = null;
+
+      if (apiStats && apiStats.volume) {
+        // Live API: authoritative global stats
+        f.push({ v: Math.round(apiStats.volume.totalSol) + '+ SOL', t: 'total traded since May 2025' });
+        if (apiStats.battles) {
+          f.push({ v: String(apiStats.battles.total), t: 'battles on-chain' });
+          battleCount = apiStats.battles.total;
+        }
+        if (apiStats.volume.last7dSol) {
+          f.push({ v: Math.round(apiStats.volume.last7dSol) + ' SOL', t: '7-day volume' });
+        }
+        if (apiStats.traderClaims && apiStats.traderClaims.totalSol) {
+          f.push({ v: Math.round(apiStats.traderClaims.totalSol) + ' SOL', t: 'paid to traders on-chain' });
+        }
+        if (apiStats.artistPayouts && apiStats.artistPayouts.totalSol) {
+          var ap = Math.round(apiStats.artistPayouts.totalSol * 10) / 10;
+          f.push({ v: ap + ' SOL', t: 'paid to artists on-chain' });
+        }
+        // Live battle: prepend as first fact when active
+        if (apiStats.liveBattle) {
+          var lb = apiStats.liveBattle;
+          var a1 = (lb.artist1 || lb.left || 'ARTIST A').toUpperCase();
+          var a2 = (lb.artist2 || lb.right || 'ARTIST B').toUpperCase();
+          f.unshift({ v: a1 + ' VS ' + a2, t: 'LIVE BATTLE NOW' });
+        }
+      } else {
+        // Fallback: ww-lifetime.json (manual refresh, may lag)
+        if (lifetime && lifetime.lifetime_sol) {
+          f.push({ v: Math.round(lifetime.lifetime_sol) + '+ SOL', t: 'total traded since May 2025' });
+        }
       }
+
+      // Activity data: daily TX breakdown (Dune-powered, complements the API)
       if (Array.isArray(activity) && activity.length) {
         var battles = 0, buys = 0;
         var peak = activity[0];
@@ -151,18 +183,21 @@
         });
         var last = activity[activity.length - 1];
         var todayTx = (last.buys||0)+(last.sells||0)+(last.claims||0)+(last.mints||0);
-        f.push({ v: String(battles), t: 'battles fought' });
-        f.push({ v: todayTx + ' TX', t: 'today on-chain' });
-        f.push({ v: String(buys), t: 'total buys' });
+        if (todayTx) f.push({ v: todayTx + ' TX', t: 'today on-chain' });
         if (peak && peak.battles) f.push({ v: peak.battles + ' battles', t: 'biggest day ' + (peak.date || '') });
-        // new-battle flash: total battle count moved since last refresh
-        if (lastBattles !== null && battles > lastBattles) {
-          var tk = document.getElementById('ticker');
-          tk.classList.remove('alert'); void tk.offsetWidth; tk.classList.add('alert');
-          f.unshift({ v: 'NEW BATTLE', t: 'just settled on-chain' });
-        }
-        lastBattles = battles;
+        // Use activity battle count only when API is unavailable
+        if (battleCount === null) { battleCount = battles; }
       }
+
+      // New-battle flash: fires when total count increases between refreshes
+      if (lastBattles !== null && battleCount !== null && battleCount > lastBattles) {
+        var tk = document.getElementById('ticker');
+        tk.classList.remove('alert'); void tk.offsetWidth; tk.classList.add('alert');
+        f.unshift({ v: 'NEW BATTLE', t: 'just settled on-chain' });
+      }
+      if (battleCount !== null) { lastBattles = battleCount; }
+
+      // Volume board: top traders (Dune-powered)
       if (volboard && Array.isArray(volboard.rows) && volboard.rows.length) {
         var sol = volboard.rows.reduce(function (s, r) { return s + (r.sol || 0); }, 0);
         var top = volboard.rows[0];
@@ -171,6 +206,7 @@
         if (top) f.push({ v: top.sol.toFixed(1) + ' SOL', t: 'top trader ' + shorten(top.trader) });
         f.push({ v: volboard.rows.length + '', t: 'traders this month' });
       }
+
       f.push({ v: 'BACK MUSIC', t: 'NOT MEMES' });
       facts = f;
     }
@@ -179,8 +215,9 @@
       Promise.all([
         fetch('/ww-activity.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
         fetch('/ww-volboard.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
-        fetch('/ww-lifetime.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
-      ]).then(function (res) { rebuild(res[0], res[1], res[2]); });
+        fetch('/ww-lifetime.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+        fetch('https://wavewarz.info/api/public/stats', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]).then(function (res) { rebuild(res[0], res[1], res[2], res[3]); });
     }
 
     // ---- rotation ----
