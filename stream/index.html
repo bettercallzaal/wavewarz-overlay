@@ -201,14 +201,12 @@
     </section>
 
     <div class="label"><span>Watch</span></div>
-    <section class="card">
-      <div class="video">
-        <iframe src="https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg"
-                title="WaveWarZ live stream on YouTube"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p class="note">This player shows the WaveWarZ YouTube live stream when one is running. The X Space and the X stream are on <a href="https://x.com/WaveWarZ">x.com/WaveWarZ</a>.</p>
+    <section class="card" id="watch-collapsed">
+      <p class="note" style="margin:0">The player opens here when WaveWarZ goes live. Until then, follow on <a href="https://x.com/WaveWarZ">X</a> or <a href="https://www.youtube.com/@wavewarz">YouTube</a>.</p>
+    </section>
+    <section class="card" id="watch-open" hidden>
+      <div class="video" id="video-box"></div>
+      <p class="note">Live on the WaveWarZ YouTube channel. The X Space and the X stream are on <a href="https://x.com/WaveWarZ">x.com/WaveWarZ</a>.</p>
     </section>
 
     <div class="label"><span>How the winner is decided</span></div>
@@ -333,6 +331,31 @@
       tick();
       setInterval(tick, 1000);
 
+      // Player: collapsed unless a main event is live or we're inside the battle window.
+      var playerOn = false;
+      function setPlayer(on) {
+        if (on === playerOn) return;
+        playerOn = on;
+        el("watch-open").hidden = !on;
+        el("watch-collapsed").hidden = on;
+        var box = el("video-box");
+        box.textContent = "";
+        if (on) {
+          var f = document.createElement("iframe");
+          f.src = "https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg";
+          f.title = "WaveWarZ live stream on YouTube";
+          f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+          f.setAttribute("allowfullscreen", "");
+          box.appendChild(f);
+        }
+      }
+      function checkPlayer() {
+        var ms = new Date() - start;
+        setPlayer(isLive || (ms > -10 * 60000 && ms < 4 * 3600000));
+      }
+      checkPlayer();
+      setInterval(checkPlayer, 30000);
+
       // Tonight's battle from the calendar, plus upcoming and weekly
       function parseStart(ev) {
         var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(ev.event_time || "");
@@ -414,6 +437,7 @@
           isLive = !!e;
           el("live-panel").hidden = !e;
           tick();
+          checkPlayer();
           if (!e) return;
           var rw = e.roundsWon || {};
           el("live-a1").textContent = (e.artist1 && e.artist1.name) || "";
