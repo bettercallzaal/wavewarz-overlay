@@ -8,6 +8,25 @@
   <meta property="og:title" content="WaveWarZ Live: Gneric Vibes vs I Man Afrikah">
   <meta property="og:description" content="Sunday Nov 29, 7:00 PM EST. Live music battle. 3 rounds. The audience picks the winner.">
   <meta property="og:image" content="https://dbbhkgrgtfswzqgtwaqf.supabase.co/storage/v1/object/public/flyers/calendar/1795534798985-3e4xlk4mbrp.jpg">
+  <!-- Tonight's event, from the wavewarz.info calendar entry; setNames() rewrites it if the names change. -->
+  <script type="application/ld+json" id="event-ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Gneric Vibes vs I Man Afrikah",
+    "description": "Live music battle. 3 rounds. The audience picks the winner.",
+    "startDate": "2026-11-29T19:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "location": { "@type": "VirtualLocation", "url": "https://stream.wavewarz.info/" },
+    "image": ["https://dbbhkgrgtfswzqgtwaqf.supabase.co/storage/v1/object/public/flyers/calendar/1795534798985-3e4xlk4mbrp.jpg"],
+    "organizer": { "@type": "Organization", "name": "WaveWarZ", "url": "https://wavewarz.com" },
+    "performer": [
+      { "@type": "Person", "name": "Gneric Vibes" },
+      { "@type": "Person", "name": "I Man Afrikah" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -83,9 +102,16 @@
     .flyer { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; display: none; }
     .flyer img { display: block; width: 100%; height: auto; }
     @media (min-width: 900px) { .stage:not(.has-player) .flyer { display: block; } }
-    .stage:not(.has-player) .media { display: none; }
-    @media (min-width: 900px) { .stage:not(.has-player) .media { display: block; } }
+    /* Left column: flyer (desktop) or player, then Where to watch. On a phone it sits right under the head and flyer thumb. */
+    .media { display: grid; gap: 14px; align-content: start; }
     .stage:not(.has-player) .player { display: none; }
+    .watch-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    #show-player { margin-top: 12px; }
+    .btn-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .btn.ghost { background: transparent; color: var(--blue); cursor: pointer; font: inherit; font-weight: 600; }
+    .btn.ghost:hover { background: var(--card); color: var(--blue-2); }
+    .link-btn { font: inherit; font-size: 0.88rem; background: none; border: 0; padding: 0; color: var(--blue); cursor: pointer; }
+    .link-btn:hover { color: var(--blue-2); text-decoration: underline; }
 
     .side { display: grid; gap: 14px; align-content: start; min-width: 0; }
     .card { background: rgba(12,21,39,0.92); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
@@ -225,6 +251,18 @@
               <a class="tab" id="x-spaces" href="https://x.com/WaveWarZ" target="_blank" rel="noopener">X Spaces</a>
             </div>
             <div class="video" id="video-box"></div>
+            <p class="sub-links" id="yt-fallback"><button type="button" class="link-btn" id="yt-channel">Not playing? Try the channel live feed</button></p>
+          </div>
+
+          <div class="card" id="watch">
+            <p class="chips-label">Where to watch</p>
+            <div class="watch-links">
+              <a class="tab" id="yt-watch" href="https://www.youtube.com/watch?v=T19CJ-D8RZ0" target="_blank" rel="noopener">Watch on YouTube</a>
+              <a class="tab" href="https://x.com/WaveWarZ" target="_blank" rel="noopener">X Space and stream</a>
+              <a class="tab" href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Twitch</a>
+              <a class="tab" href="https://kick.com/wavewarz" target="_blank" rel="noopener">Kick</a>
+            </div>
+            <button type="button" class="btn ghost" id="show-player">Show player</button>
           </div>
         </div>
 
@@ -240,7 +278,10 @@
           </div>
 
           <div>
-            <a class="btn" id="main-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener">Remind me</a>
+            <div class="btn-row">
+              <a class="btn" id="main-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener">Remind me</a>
+              <a class="btn ghost" id="vote-btn" href="https://wavewarz.com" target="_blank" rel="noopener">Vote on wavewarz.com</a>
+            </div>
             <div class="sub-links" id="cal-links">
               <a id="gcal-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener">Google Calendar</a>
               <a id="ics-link" href="#" download="wavewarz-battle.ics">Apple / Outlook (.ics)</a>
@@ -419,14 +460,20 @@
       // Twitch only plays when every host serving the page is named as a parent (from #8).
       var parents = ["stream.wavewarz.info", "wavewarz-overlay.vercel.app"];
       if (location.hostname && parents.indexOf(location.hostname) < 0) parents.push(location.hostname);
+      // Tonight's YouTube broadcast; the channel live feed is the fallback if the video will not play.
+      var VIDEO_ID = "T19CJ-D8RZ0";
       var SOURCES = {
-        youtube: { src: "https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg", title: "WaveWarZ live stream on YouTube" },
+        youtube: { src: "https://www.youtube.com/embed/" + VIDEO_ID + "?autoplay=1&mute=1&playsinline=1", title: "WaveWarZ live stream on YouTube" },
+        youtubeChannel: { src: "https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg", title: "WaveWarZ channel live feed on YouTube" },
         twitch: { src: "https://player.twitch.tv/?channel=wavewarzofficial&parent=" + parents.join("&parent="), title: "WaveWarZ live stream on Twitch" },
         kick: { src: "https://player.kick.com/wavewarz", title: "WaveWarZ live stream on Kick" }
       };
       var source = "youtube";
       var playerOn = false;
+      var userOpened = false; // set by Show player; the auto-collapse never closes it after that
+      el("yt-watch").setAttribute("href", "https://www.youtube.com/watch?v=" + VIDEO_ID);
       function loadSource() {
+        el("yt-fallback").hidden = source !== "youtube";
         var box = el("video-box");
         box.textContent = "";
         var s = SOURCES[source];
@@ -441,8 +488,21 @@
         if (on === playerOn) return;
         playerOn = on;
         el("stage").classList.toggle("has-player", on);
+        el("show-player").hidden = on;
         if (on) loadSource(); else el("video-box").textContent = "";
       }
+      function wantPlayer() {
+        var ms = start - now();
+        return userOpened || isLive() || (ms < 10 * 60000 && ms > -4 * 3600000);
+      }
+      el("show-player").addEventListener("click", function () {
+        userOpened = true;
+        setPlayer(true);
+      });
+      el("yt-channel").addEventListener("click", function () {
+        source = "youtubeChannel";
+        loadSource();
+      });
       Array.prototype.forEach.call(document.querySelectorAll("button.tab"), function (b) {
         b.addEventListener("click", function () {
           source = b.getAttribute("data-src");
@@ -528,13 +588,14 @@
         var st = state();
         el("stage").setAttribute("data-state", st);
         var ms = start - now();
-        setPlayer(isLive() || (ms < 10 * 60000 && ms > -4 * 3600000));
+        setPlayer(wantPlayer());
         el("pre-panel").hidden = st !== "pre";
         el("final-banner").hidden = st !== "final";
         el("cal-links").hidden = st !== "pre";
         var pill = el("nav-pill");
         pill.classList.toggle("live", st === "live");
         var btn = el("main-btn");
+        el("vote-btn").hidden = st !== "pre";
         if (st === "live") {
           setText("nav-pill-text", "LIVE NOW");
           setText("main-btn", "Vote on wavewarz.com");
@@ -565,10 +626,7 @@
         }
         var left = roundEnds ? roundEnds - now() : 0;
         setText("round-timer", state() === "live" && left > 0 ? "| " + Math.floor(left / 60000) + ":" + pad(Math.floor((left % 60000) / 1000)) + " LEFT" : "");
-        if (state() === "pre") {
-          var want = ms < 10 * 60000 && ms > -4 * 3600000;
-          if (want !== playerOn) render();
-        }
+        if (state() === "pre" && wantPlayer() !== playerOn) render();
       }
 
       // Names: the page headline, scoreboard and tale of the tape follow the battle.
@@ -581,12 +639,23 @@
         setText("tape-a", a); setText("tape-b", b);
         document.title = "WaveWarZ Live: " + title;
         el("flyer-big").alt = title + " battle flyer";
-        if (changed) { buildCalendar(); loadTape(); }
+        if (changed) { buildCalendar(); loadTape(); updateEventLd(); }
+      }
+      // Keep the MusicEvent JSON-LD in step with the visible names and flyer (textContent only).
+      function updateEventLd() {
+        var node = el("event-ld");
+        var ld;
+        try { ld = JSON.parse(node.textContent); } catch (err) { return; }
+        ld.name = title;
+        ld.performer = names.map(function (n) { return { "@type": "Person", "name": n }; });
+        ld.image = [el("flyer-big").src];
+        node.textContent = JSON.stringify(ld, null, 2);
       }
       function setFlyer(url) {
         if (str(url).indexOf("https://") !== 0) return;
         el("flyer-big").src = url;
         el("flyer-thumb").src = url;
+        updateEventLd();
       }
       function parseStart(ev) {
         var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(str(ev.event_time));
