@@ -12,5 +12,18 @@
       "source": "/ww-lifetime.json",
       "destination": "https://wwtracker.vercel.app/ww-lifetime.json"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "stream.wavewarz.info"
+        }
+      ],
+      "destination": "/stream/",
+      "permanent": false
+    }
   ]
 }
