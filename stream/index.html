@@ -102,10 +102,8 @@
     .flyer { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; display: none; }
     .flyer img { display: block; width: 100%; height: auto; }
     @media (min-width: 900px) { .stage:not(.has-player) .flyer { display: block; } }
-    /* Phone: with the player collapsed, the countdown comes first and Where to watch follows it. */
+    /* Left column: flyer (desktop) or player, then Where to watch. On a phone it sits right under the head and flyer thumb. */
     .media { display: grid; gap: 14px; align-content: start; }
-    .stage:not(.has-player) .media { order: 2; }
-    @media (min-width: 900px) { .stage:not(.has-player) .media { order: 0; } }
     .stage:not(.has-player) .player { display: none; }
     .watch-links { display: flex; flex-wrap: wrap; gap: 8px; }
     #show-player { margin-top: 12px; }
