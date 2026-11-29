@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WaveWarZ Live: Gneric Vibes vs I Man Afrikah</title>
-  <meta name="description" content="Watch WaveWarZ live: Gneric Vibes vs I Man Afrikah, Sunday Nov 29, 7:00 PM EST. Live music battle, 3 rounds, the audience picks the winner.">
+  <meta name="description" content="Watch WaveWarZ live: Gneric Vibes vs I Man Afrikah, Sunday Nov 29, 7:00 PM ET. Live music battle, 3 rounds, the audience picks the winner.">
   <meta property="og:title" content="WaveWarZ Live: Gneric Vibes vs I Man Afrikah">
-  <meta property="og:description" content="Sunday Nov 29, 7:00 PM EST. Live music battle. 3 rounds. The audience picks the winner.">
+  <meta property="og:description" content="Sunday Nov 29, 7:00 PM ET. Live music battle. 3 rounds. The audience picks the winner.">
   <meta property="og:image" content="https://dbbhkgrgtfswzqgtwaqf.supabase.co/storage/v1/object/public/flyers/calendar/1795534798985-3e4xlk4mbrp.jpg">
   <!-- Tonight's event, from the wavewarz.info calendar entry; setNames() rewrites it if the names change. -->
   <script type="application/ld+json" id="event-ld">
@@ -58,7 +58,7 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    body.has-bar { padding-bottom: 76px; }
+    body.has-bar { padding-bottom: 132px; }
     a { color: var(--blue); text-decoration: none; }
     a:hover { color: var(--blue-2); text-decoration: underline; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
@@ -190,13 +190,47 @@
     ul.plain li:last-child { border-bottom: 0; }
     .right { color: var(--muted); font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; }
 
-    /* Sticky phone bar */
-    .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: rgba(7,13,26,0.96); border-top: 1px solid rgba(244,114,182,0.6); }
-    body.has-bar .bar { display: flex; }
-    @media (min-width: 900px) { body.has-bar .bar { display: none; } body.has-bar { padding-bottom: 0; } }
-    .bar .txt { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--pink); white-space: nowrap; }
-    .bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--blue); color: var(--bg); font-weight: 600; }
-    .bar a:hover { text-decoration: none; }
+    /* Vote bar: inside the scoreboard on desktop, sticky at the bottom on phones */
+    .vote { margin-top: 14px; display: grid; gap: 8px; }
+    .vote-score { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--pink); white-space: nowrap; }
+    .vote-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .vbtn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 6px 10px; border-radius: 10px; background: var(--blue); color: var(--bg); font-weight: 600; font-size: 0.9rem; line-height: 1.2; }
+    .vbtn:hover { text-decoration: none; background: var(--blue-2); color: var(--bg); }
+    .howto summary { cursor: pointer; color: var(--blue); font-size: 0.88rem; }
+    .howto ol { margin: 8px 0; padding-left: 20px; font-size: 0.86rem; color: #c8d1e3; }
+    .howto a { font-size: 0.88rem; }
+    @media (max-width: 899px) {
+      .vote { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; padding: 10px 16px; background: rgba(7,13,26,0.97); border-top: 1px solid rgba(244,114,182,0.6); max-height: 70vh; overflow-y: auto; }
+    }
+    @media (min-width: 900px) { .vote-score { display: none; } body.has-bar { padding-bottom: 0; } }
+    .updated { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); text-align: right; margin: 8px 0 0; }
+    th .th-sub { display: block; font-family: var(--body); font-size: 0.6rem; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
+
+    /* Live chat: beside the scoreboard on desktop, a tab on phones; only while the player is open */
+    .chat { padding: 0; overflow: hidden; }
+    .chat-box { position: relative; height: 460px; background: #000; }
+    .chat-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .side-tabs { display: none; gap: 6px; }
+    .stage:not(.has-player) .chat { display: none; }
+    @media (max-width: 899px) {
+      .stage.has-player .side-tabs { display: flex; }
+      /* Chat tab: the board steps aside but keeps its sticky vote bar */
+      .stage.has-player .side[data-pane="chat"] #board { padding: 0; border: 0; background: none; }
+      .stage.has-player .side[data-pane="chat"] #board > :not(.vote) { display: none; }
+      .side[data-pane="board"] .chat { display: none; }
+      .chat-box { height: 420px; }
+    }
+
+    /* Add to Calendar menu */
+    .cal-menu > summary { list-style: none; cursor: pointer; }
+    .cal-menu > summary::-webkit-details-marker { display: none; }
+    .cal-list { display: grid; gap: 2px; margin-top: 8px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .cal-list a { padding: 8px 10px; border-radius: 8px; }
+
+    /* Weekly show line and tale of the tape links */
+    .note { display: block; color: var(--muted); font-size: 0.8rem; }
+    .tape-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 0.85rem; }
+    .tape > div + div .tape-links { justify-content: flex-end; }
 
     /* Footer */
     footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 32px 0 48px; }
@@ -213,7 +247,7 @@
       <a href="https://wavewarz.info" aria-label="WaveWarZ Intelligence">
         <img class="logo" src="https://wavewarz.com/images/battles/WaveWarZLogoFinal.PNG" alt="WaveWarZ">
       </a>
-      <span class="pill" id="nav-pill"><span class="dot"></span><span id="nav-pill-text">TONIGHT 7PM ET</span></span>
+      <span class="pill" id="nav-pill"><span class="dot"></span><span id="nav-pill-text">TONIGHT 7:00 PM ET</span></span>
       <nav aria-label="WaveWarZ">
         <a href="https://wavewarz.info/battles">Battles</a>
         <a href="https://wavewarz.info/calendar">Calendar</a>
@@ -262,11 +296,11 @@
               <a class="tab" href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Twitch</a>
               <a class="tab" href="https://kick.com/wavewarz" target="_blank" rel="noopener">Kick</a>
             </div>
-            <button type="button" class="btn ghost" id="show-player">Show player</button>
+            <button type="button" class="btn ghost" id="show-player">Watch Stream</button>
           </div>
         </div>
 
-        <div class="side">
+        <div class="side" id="side" data-pane="board">
           <div class="card" id="pre-panel">
             <p class="count-label" id="count-label">Starts in</p>
             <p class="countdown" id="countdown" aria-live="polite">--</p>
@@ -279,13 +313,22 @@
 
           <div>
             <div class="btn-row">
-              <a class="btn" id="main-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener">Remind me</a>
+              <details class="cal-menu" id="cal-menu">
+                <summary class="btn">Add to Calendar</summary>
+                <div class="cal-list">
+                  <a id="gcal-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener">Google Calendar</a>
+                  <a class="ics-link" href="#" download="wavewarz-battle.ics">Apple Calendar</a>
+                  <a class="ics-link" href="#" download="wavewarz-battle.ics">Outlook</a>
+                </div>
+              </details>
+              <a class="btn" id="main-btn" href="https://wavewarz.info/battles" target="_blank" rel="noopener" hidden>Full results on wavewarz.info</a>
               <a class="btn ghost" id="vote-btn" href="https://wavewarz.com" target="_blank" rel="noopener">Vote on wavewarz.com</a>
             </div>
-            <div class="sub-links" id="cal-links">
-              <a id="gcal-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener">Google Calendar</a>
-              <a id="ics-link" href="#" download="wavewarz-battle.ics">Apple / Outlook (.ics)</a>
-            </div>
+          </div>
+
+          <div class="side-tabs" id="side-tabs" role="group" aria-label="Scoreboard or live chat">
+            <button type="button" class="tab" data-pane="board" aria-pressed="true">Scoreboard</button>
+            <button type="button" class="tab" data-pane="chat" aria-pressed="false">Live chat</button>
           </div>
 
           <div class="card board locked" id="board">
@@ -299,10 +342,32 @@
               <span class="name b" id="sb-b">I Man Afrikah</span>
             </div>
             <table class="grid" aria-label="Round by round">
-              <thead><tr><th scope="col">RND</th><th scope="col">X POLL</th><th scope="col">CHART VOTE</th><th scope="col">JUDGE</th></tr></thead>
+              <thead><tr><th scope="col">RND</th><th scope="col">X POLL</th><th scope="col">CHART VOTE<span class="th-sub">Live fan vote on wavewarz.com</span></th><th scope="col">JUDGE</th></tr></thead>
               <tbody id="grid-body"></tbody>
             </table>
-            <p class="unlock" id="unlock">Unlocks at 7:00 PM EST</p>
+            <p class="unlock" id="unlock">Unlocks at 7:00 PM ET</p>
+            <p class="updated" id="updated">Waiting for wavewarz.info</p>
+
+            <div class="vote" id="vote" hidden>
+              <span class="vote-score" id="bar-text">LIVE R1 | 0 - 0</span>
+              <div class="vote-btns">
+                <a class="vbtn" href="https://x.com/WaveWarZ" target="_blank" rel="noopener">Vote on X poll</a>
+                <a class="vbtn" href="https://wavewarz.com" target="_blank" rel="noopener">Vote on wavewarz.com</a>
+              </div>
+              <details class="howto" id="howto">
+                <summary>How to vote</summary>
+                <ol>
+                  <li>Vote in the X poll on @WaveWarZ each round.</li>
+                  <li>Cast the chart vote on wavewarz.com.</li>
+                  <li>A judge gives the third signal. 2 of 3 takes the round.</li>
+                </ol>
+                <a href="https://wavewarz.info/voter-guide" target="_blank" rel="noopener">Read the Voter Guide</a>
+              </details>
+            </div>
+          </div>
+
+          <div class="card chat" id="chat">
+            <div class="chat-box" id="chat-box"></div>
           </div>
 
           <div>
@@ -318,7 +383,7 @@
       </div>
     </section>
 
-    <p class="strip"><b id="strip-count">1,742+</b> BATTLES RUN / BEST OF 3 ROUNDS / LIVE AUDIENCE VOTE</p>
+    <p class="strip"><b id="strip-count">1,742</b> BATTLES RUN / BEST OF 3 ROUNDS / LIVE AUDIENCE VOTE</p>
 
     <div class="label"><span>Tale of the tape</span></div>
     <section class="card tape" aria-label="Tale of the tape">
@@ -326,11 +391,19 @@
         <div class="nm" id="tape-a">Gneric Vibes</div>
         <div class="rec" id="tape-a-rec">Main event record</div>
         <span class="debut" id="tape-a-debut" hidden>MAIN EVENT DEBUT</span>
+        <p class="tape-links" id="tape-a-links">
+          <a href="https://open.spotify.com/track/04mIQKpSqzdsAnXveghwgL" target="_blank" rel="noopener">Listen: Fake Love</a>
+          <a href="https://farcaster.xyz/gnericvibes" target="_blank" rel="noopener">Farcaster profile</a>
+        </p>
       </div>
       <div>
         <div class="nm" id="tape-b">I Man Afrikah</div>
         <div class="rec" id="tape-b-rec">Main event record</div>
         <span class="debut" id="tape-b-debut" hidden>MAIN EVENT DEBUT</span>
+        <p class="tape-links" id="tape-b-links">
+          <a href="https://audius.co/IManAfrikah/farcaster-song" target="_blank" rel="noopener">Listen: Farcaster Song</a>
+          <a href="https://audius.co/IManAfrikah" target="_blank" rel="noopener">Audius profile</a>
+        </p>
       </div>
     </section>
 
@@ -339,11 +412,6 @@
       <ul class="plain" id="upcoming"><li class="right">Loading from wavewarz.info</li></ul>
     </section>
   </main>
-
-  <div class="bar" id="bar" role="region" aria-label="Live score">
-    <span class="txt" id="bar-text">LIVE R1 | 0 - 0</span>
-    <a href="https://wavewarz.com" target="_blank" rel="noopener">Vote Now</a>
-  </div>
 
   <footer>
     <div class="wrap">
@@ -354,8 +422,7 @@
           <a href="https://www.youtube.com/@wavewarz">YouTube</a>
           <a href="https://www.twitch.tv/wavewarzofficial">Twitch</a>
           <a href="https://kick.com/wavewarz">Kick</a>
-          <a href="https://farcaster.xyz/wavewarz">Farcaster</a>
-          <a href="https://farcaster.xyz/~/channel/wavewarz">/wavewarz channel</a>
+          <a href="https://farcaster.xyz/~/channel/wavewarz">Farcaster (/wavewarz)</a>
           <a href="https://t.me/wavewarzclipshq">Clippers on Telegram</a>
         </div>
         <div>
@@ -387,15 +454,15 @@
   <script>
     (function () {
       var API = "https://wavewarz.info/api/public/";
-      // Saved fallbacks: Sun Nov 29, 7:00 PM EST = 2026-11-30T00:00:00Z.
+      // Saved fallbacks: Sun Nov 29, 7:00 PM ET = 2026-11-30T00:00:00Z.
       var start = new Date("2026-11-30T00:00:00Z");
-      var startLabel = "7:00 PM EST";
       var names = ["Gneric Vibes", "I Man Afrikah"];
       var title = "Gneric Vibes vs I Man Afrikah";
       var liveEvent = null;   // from events?live=true
       var liveBattle = null;  // from battles?live=true (main or community only)
       var finalEvent = null;  // tonight's event once it has a winner
       var roundEnds = null;   // Date the live round ends, for the round timer
+      var lastUpdate = null;  // Date of the last poll that reached wavewarz.info
 
       function el(id) { return document.getElementById(id); }
       function now() { return new Date(); }
@@ -410,6 +477,7 @@
       }
       function str(v) { return typeof v === "string" ? v : ""; }
       function norm(s) { return str(s).trim().toLowerCase(); }
+      function squash(s) { return norm(s).replace(/\s+/g, ""); }
       function setText(id, v) { var e = el(id); if (e && e.textContent !== v) e.textContent = v; }
       function pad(x) { return (x < 10 ? "0" : "") + x; }
       function etParts(d) {
@@ -418,10 +486,11 @@
           .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
         return o;
       }
+      function asET(s) { return str(s).replace(/\bE[SD]T\b/g, "ET"); }
       function etDay(d) { var p = etParts(d); return p.year + "-" + p.month + "-" + p.day; }
       function shortTime(d) {
         var p = etParts(d);
-        return p.hour + (p.minute === "00" ? "" : ":" + p.minute) + (p.dayPeriod || "").toUpperCase() + " ET";
+        return p.hour + ":" + p.minute + " " + (p.dayPeriod || "").toUpperCase() + " ET";
       }
 
       // Add to Calendar: Google link and an .ics file, both built from the start time.
@@ -439,7 +508,6 @@
           "&details=" + encodeURIComponent(details) +
           "&location=" + encodeURIComponent("https://stream.wavewarz.info");
         el("gcal-link").setAttribute("href", g);
-        if (state() === "pre") el("main-btn").setAttribute("href", g);
         var ics = [
           "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//WaveWarZ//stream//EN", "BEGIN:VEVENT",
           "UID:" + utcStamp(start) + "-battle@stream.wavewarz.info",
@@ -453,10 +521,10 @@
         ].join("\r\n");
         if (icsUrl) URL.revokeObjectURL(icsUrl);
         icsUrl = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-        el("ics-link").setAttribute("href", icsUrl);
+        Array.prototype.forEach.call(document.querySelectorAll(".ics-link"), function (a) { a.setAttribute("href", icsUrl); });
       }
 
-      // Player: open when the battle is live, or from 10 minutes before the start to 4 hours after (from #7).
+      // Player: opens on its own when the API says live, or at the start time (7:00 PM ET) until 4 hours after.
       // Twitch only plays when every host serving the page is named as a parent (from #8).
       var parents = ["stream.wavewarz.info", "wavewarz-overlay.vercel.app"];
       if (location.hostname && parents.indexOf(location.hostname) < 0) parents.push(location.hostname);
@@ -470,7 +538,7 @@
       };
       var source = "youtube";
       var playerOn = false;
-      var userOpened = false; // set by Show player; the auto-collapse never closes it after that
+      var userOpened = false; // set by Watch Stream; the auto-collapse never closes it after that
       el("yt-watch").setAttribute("href", "https://www.youtube.com/watch?v=" + VIDEO_ID);
       function loadSource() {
         el("yt-fallback").hidden = source !== "youtube";
@@ -489,11 +557,29 @@
         playerOn = on;
         el("stage").classList.toggle("has-player", on);
         el("show-player").hidden = on;
-        if (on) loadSource(); else el("video-box").textContent = "";
+        if (on) { loadSource(); loadChat(); } else el("video-box").textContent = "";
       }
+      // YouTube live chat for tonight's video. embed_domain must be the host serving the page
+      // (stream.wavewarz.info in production) or YouTube refuses to show the chat.
+      function loadChat() {
+        var box = el("chat-box");
+        if (box.firstChild) return;
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube.com/live_chat?v=" + VIDEO_ID + "&embed_domain=" + encodeURIComponent(location.hostname || "stream.wavewarz.info");
+        f.title = "WaveWarZ live chat on YouTube";
+        box.appendChild(f);
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("#side-tabs button"), function (b) {
+        b.addEventListener("click", function () {
+          el("side").setAttribute("data-pane", b.getAttribute("data-pane"));
+          Array.prototype.forEach.call(document.querySelectorAll("#side-tabs button"), function (o) {
+            o.setAttribute("aria-pressed", o === b ? "true" : "false");
+          });
+        });
+      });
       function wantPlayer() {
         var ms = start - now();
-        return userOpened || isLive() || (ms < 10 * 60000 && ms > -4 * 3600000);
+        return userOpened || isLive() || (ms <= 0 && ms > -4 * 3600000);
       }
       el("show-player").addEventListener("click", function () {
         userOpened = true;
@@ -503,10 +589,10 @@
         source = "youtubeChannel";
         loadSource();
       });
-      Array.prototype.forEach.call(document.querySelectorAll("button.tab"), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll("#player button.tab"), function (b) {
         b.addEventListener("click", function () {
           source = b.getAttribute("data-src");
-          Array.prototype.forEach.call(document.querySelectorAll("button.tab"), function (o) {
+          Array.prototype.forEach.call(document.querySelectorAll("#player button.tab"), function (o) {
             o.setAttribute("aria-pressed", o === b ? "true" : "false");
           });
           if (playerOn) loadSource();
@@ -553,7 +639,8 @@
         var cur = null;
         for (var i = 0; i < m.rounds.length; i++) if (m.rounds[i].live) cur = m.rounds[i];
         var roundNo = cur ? cur.n : m.rounds.length ? m.rounds[m.rounds.length - 1].n : 1;
-        roundEnds = cur && cur.ends ? new Date(cur.ends) : null;
+        var endsAt = liveBattle && liveBattle.endsAt ? liveBattle.endsAt : cur && cur.ends ? cur.ends : null;
+        roundEnds = endsAt && !isNaN(new Date(endsAt)) ? new Date(endsAt) : null;
         setText("round-label", st === "final" ? "FINAL" : "ROUND " + roundNo + " OF 3");
         el("board").classList.toggle("locked", st === "pre");
         el("board-live").hidden = st !== "live";
@@ -575,6 +662,7 @@
         }
         setText("bar-text", "LIVE R" + roundNo + " | " + m.s1 + " - " + m.s2);
         document.body.classList.toggle("has-bar", st === "live");
+        el("vote").hidden = st !== "live";
         if (st === "final") {
           var w = finalEvent.winnerSide === "artist1" ? m.a : m.b;
           var hi = Math.max(m.s1, m.s2), lo = Math.min(m.s1, m.s2);
@@ -591,24 +679,18 @@
         setPlayer(wantPlayer());
         el("pre-panel").hidden = st !== "pre";
         el("final-banner").hidden = st !== "final";
-        el("cal-links").hidden = st !== "pre";
+        el("cal-menu").hidden = st !== "pre";
+        el("vote-btn").hidden = st !== "pre";
+        el("main-btn").hidden = st !== "final";
         var pill = el("nav-pill");
         pill.classList.toggle("live", st === "live");
-        var btn = el("main-btn");
-        el("vote-btn").hidden = st !== "pre";
         if (st === "live") {
           setText("nav-pill-text", "LIVE NOW");
-          setText("main-btn", "Vote on wavewarz.com");
-          btn.setAttribute("href", "https://wavewarz.com");
         } else if (st === "final") {
           setText("nav-pill-text", "FINAL");
-          setText("main-btn", "Full results on wavewarz.info");
-          btn.setAttribute("href", "https://wavewarz.info/battles");
         } else {
           var today = etDay(now()) === etDay(start);
           setText("nav-pill-text", ms > 0 ? (today ? "TONIGHT " : etParts(start).weekday.toUpperCase() + " ") + shortTime(start) : "STARTING SOON");
-          setText("main-btn", "Remind me");
-          btn.setAttribute("href", el("gcal-link").getAttribute("href"));
         }
         renderBoard();
       }
@@ -626,6 +708,10 @@
         }
         var left = roundEnds ? roundEnds - now() : 0;
         setText("round-timer", state() === "live" && left > 0 ? "| " + Math.floor(left / 60000) + ":" + pad(Math.floor((left % 60000) / 1000)) + " LEFT" : "");
+        if (lastUpdate) {
+          var ago = Math.max(0, Math.floor((now() - lastUpdate) / 1000));
+          setText("updated", "Updated " + (ago < 60 ? ago + "s" : Math.floor(ago / 60) + "m") + " ago");
+        }
         if (state() === "pre" && wantPlayer() !== playerOn) render();
       }
 
@@ -637,6 +723,8 @@
         title = a + " vs " + b;
         setText("name-a", a); setText("name-b", b);
         setText("tape-a", a); setText("tape-b", b);
+        el("tape-a-links").hidden = squash(a) !== "gnericvibes";
+        el("tape-b-links").hidden = squash(b) !== "imanafrikah";
         document.title = "WaveWarZ Live: " + title;
         el("flyer-big").alt = title + " battle flyer";
         if (changed) { buildCalendar(); loadTape(); updateEventLd(); }
@@ -665,6 +753,13 @@
         return new Date(ev.event_date + "T" + pad(h) + ":" + m[2] + ":00-05:00");
       }
 
+      // A 4-word line under each weekly show, keyed by the calendar's weekly key.
+      var WEEKLY_NOTE = {
+        "daily-space": "Daily community talk live",
+        "quick-battlez": "Fast song battles, streamed",
+        "mythicgodz-djcandy": "Music and discussion live"
+      };
+
       // Calendar: tonight's battle, plus 3 rows of what is coming up.
       function loadCalendar() {
         return get("calendar?limit=30").then(function (d) {
@@ -680,21 +775,23 @@
             setFlyer(battle.flyer_url);
             if (/^https:\/\/(x|twitter)\.com\//.test(str(battle.location_or_link))) el("x-spaces").setAttribute("href", battle.location_or_link);
             var s = parseStart(battle);
-            if (s && !isNaN(s)) { start = s; startLabel = str(battle.event_time) || startLabel; }
-            setText("unlock", "Unlocks at " + startLabel);
+            if (s && !isNaN(s)) start = s;
+            setText("unlock", "Unlocks at " + shortTime(start));
             buildCalendar();
           }
           var up = el("upcoming"); up.textContent = "";
-          function row(left, right) {
+          function row(left, right, note) {
             var li = document.createElement("li");
-            var a = document.createElement("span"); a.textContent = left; li.appendChild(a);
+            var a = document.createElement("span"); a.textContent = left;
+            if (note) { var n = document.createElement("span"); n.className = "note"; n.textContent = note; a.appendChild(n); }
+            li.appendChild(a);
             var b = document.createElement("span"); b.className = "right"; b.textContent = right; li.appendChild(b);
             up.appendChild(li);
           }
           events.filter(function (x) { return x && str(x.event_date) >= today && x !== battle; }).slice(0, 3)
-            .forEach(function (x) { row(str(x.title) || "Event", str(x.event_date).slice(5).replace("-", "/") + (x.event_time ? " " + x.event_time : "")); });
+            .forEach(function (x) { row(str(x.title) || "Event", str(x.event_date).slice(5).replace("-", "/") + (x.event_time ? " " + asET(x.event_time) : "")); });
           (Array.isArray(d.weekly) ? d.weekly : []).forEach(function (x) {
-            if (up.children.length < 3 && x) row(str(x.title), str(x.daysLabel) + (x.event_time ? " " + x.event_time : ""));
+            if (up.children.length < 3 && x) row(str(x.title), str(x.daysLabel) + (x.event_time ? " " + asET(x.event_time) : ""), WEEKLY_NOTE[str(x.key)]);
           });
           if (!up.children.length) row("See the full calendar", "");
           setText("data-status", "Battle details load live from wavewarz.info and refresh every 30 seconds.");
@@ -712,7 +809,7 @@
       function loadStats() {
         get("stats").then(function (d) {
           var t = Number(d && d.battles && d.battles.total);
-          if (isFinite(t) && t > 0) setText("strip-count", t.toLocaleString("en-US") + "+");
+          if (isFinite(t) && t > 0) setText("strip-count", t.toLocaleString("en-US"));
         }).catch(function () {});
       }
 
@@ -748,6 +845,7 @@
           get("battles?live=true&limit=1"),
           get("events?limit=5")
         ]).then(function (res) {
+          if (res.some(function (x) { return x.status === "fulfilled"; })) lastUpdate = now();
           if (res[0].status === "fulfilled") {
             var e = (res[0].value.events || [])[0] || null;
             liveEvent = e;
