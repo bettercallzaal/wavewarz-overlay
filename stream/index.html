@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaveWarZ Live Battle - IMan Afrikah vs Gneric Vibez</title>
+  <meta name="description" content="WaveWarZ live music battle: IMan Afrikah vs Gneric Vibez, Sunday 29 November 2026 at 7pm ET.">
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy-2: #12223d;
+      --gold: #f5a623;
+      --text: #f4f6fa;
+      --muted: #b8c2d6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 16px 48px;
+    }
+    .brand {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin: 0 0 24px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    .vs { color: var(--gold); }
+    .when {
+      background: var(--navy-2);
+      border-left: 4px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 0 0 24px;
+    }
+    .when strong { display: block; font-size: 1.1rem; }
+    .when span { color: var(--muted); }
+    .watch {
+      display: block;
+      text-align: center;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      padding: 16px;
+      border-radius: 10px;
+      margin: 0 0 12px;
+    }
+    .watch:focus-visible, .links a:focus-visible {
+      outline: 3px solid var(--text);
+      outline-offset: 3px;
+    }
+    .note { color: var(--muted); font-size: 0.95rem; margin: 0 0 32px; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      border-top: 1px solid var(--navy-2);
+      padding-top: 20px;
+    }
+    .links a { color: var(--gold); }
+    footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <script>
+      // The one place to change the stream link. Set it to the live stream URL.
+      const STREAM_URL = "https://x.com/WaveWarZ";
+    </script>
+
+    <p class="brand">WaveWarZ</p>
+
+    <h1>IMan Afrikah <span class="vs">vs</span> Gneric Vibez</h1>
+
+    <div class="when">
+      <strong>Sunday 29 November 2026, 7pm ET</strong>
+      <span>Tonight's WaveWarZ battle. <time datetime="2026-11-29T19:00:00-05:00">7:00 pm Eastern</time></span>
+    </div>
+
+    <a class="watch" id="watch" href="https://x.com/WaveWarZ">Watch the battle live</a>
+    <p class="note">The stream opens at 7pm ET. If the page is still showing this message, the battle has not started yet.</p>
+
+    <nav class="links" aria-label="More from WaveWarZ and The ZAO">
+      <a href="https://wavewarz.com">WaveWarZ: wavewarz.com</a>
+      <a href="https://thezao.com">The ZAO: thezao.com</a>
+    </nav>
+
+    <footer>WaveWarZ is part of The ZAO ecosystem.</footer>
+  </main>
+
+  <script>
+    document.getElementById("watch").setAttribute("href", STREAM_URL);
+  </script>
+</body>
+</html>
