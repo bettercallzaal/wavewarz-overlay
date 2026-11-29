@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WaveWarZ Live Battle - IMan Afrikah vs Gneric Vibez</title>
-  <meta name="description" content="WaveWarZ live music battle: IMan Afrikah vs Gneric Vibez, Sunday 29 November 2026 at 7pm ET.">
+  <title>WaveWarZ Live Battle: Gneric Vibes vs I Man Afrikah</title>
+  <meta name="description" content="WaveWarZ live battle: Gneric Vibes vs I Man Afrikah, Sunday 29 November 2026 at 7:00 PM EST. Watch on X or YouTube.">
   <style>
     :root {
       --navy: #0a1628;
@@ -33,40 +33,70 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       font-size: 0.9rem;
-      margin: 0 0 24px;
-    }
-    h1 {
-      font-size: clamp(1.8rem, 6vw, 2.8rem);
-      line-height: 1.15;
       margin: 0 0 16px;
     }
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; }
     .vs { color: var(--gold); }
+    .line { color: var(--muted); margin: 0 0 20px; }
     .when {
       background: var(--navy-2);
       border-left: 4px solid var(--gold);
       padding: 14px 16px;
       border-radius: 8px;
-      margin: 0 0 24px;
+      margin: 0 0 20px;
     }
     .when strong { display: block; font-size: 1.1rem; }
-    .when span { color: var(--muted); }
-    .watch {
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 0 20px;
+      background: var(--navy-2);
+    }
+    .buttons {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 28px;
+    }
+    .btn {
       display: block;
       text-align: center;
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 1.15rem;
       text-decoration: none;
-      padding: 16px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 16px;
       border-radius: 10px;
-      margin: 0 0 12px;
     }
-    .watch:focus-visible, .links a:focus-visible {
+    .btn-primary { background: var(--gold); color: var(--navy); }
+    .btn-secondary { background: var(--navy-2); color: var(--gold); border: 1px solid var(--gold); }
+    .btn:focus-visible, .links a:focus-visible {
       outline: 3px solid var(--text);
       outline-offset: 3px;
     }
-    .note { color: var(--muted); font-size: 0.95rem; margin: 0 0 32px; }
+    .video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0 0 8px;
+    }
+    .video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .note { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
+    .status { color: var(--muted); font-size: 0.85rem; margin: 0 0 16px; }
     .links {
       display: flex;
       flex-wrap: wrap;
@@ -76,37 +106,122 @@
     }
     .links a { color: var(--gold); }
     footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+    @media (min-width: 600px) {
+      .buttons { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <script>
-      // The one place to change the stream link. Set it to the live stream URL.
-      const STREAM_URL = "https://x.com/WaveWarZ";
-    </script>
-
     <p class="brand">WaveWarZ</p>
 
-    <h1>IMan Afrikah <span class="vs">vs</span> Gneric Vibez</h1>
+    <h1 id="battle-title">Gneric Vibes <span class="vs">vs</span> I Man Afrikah</h1>
 
     <div class="when">
-      <strong>Sunday 29 November 2026, 7pm ET</strong>
-      <span>Tonight's WaveWarZ battle. <time datetime="2026-11-29T19:00:00-05:00">7:00 pm Eastern</time></span>
+      <strong id="battle-when">Sunday 29 November 2026, 7:00 PM EST</strong>
     </div>
 
-    <a class="watch" id="watch" href="https://x.com/WaveWarZ">Watch the battle live</a>
-    <p class="note">The stream opens at 7pm ET. If the page is still showing this message, the battle has not started yet.</p>
+    <p class="line" id="battle-line">Live in X Spaces and streaming on X, YouTube and Twitch. Artists compete with their catalogs, while the audience determines the winner.</p>
 
-    <nav class="links" aria-label="More from WaveWarZ and The ZAO">
-      <a href="https://wavewarz.com">WaveWarZ: wavewarz.com</a>
-      <a href="https://thezao.com">The ZAO: thezao.com</a>
+    <img class="art" id="battle-art"
+         src="https://dbbhkgrgtfswzqgtwaqf.supabase.co/storage/v1/object/public/flyers/calendar/1795534798985-3e4xlk4mbrp.jpg"
+         alt="Gneric Vibes vs I Man Afrikah battle flyer">
+
+    <div class="buttons">
+      <a class="btn btn-primary" href="https://x.com/WaveWarZ">Watch on X</a>
+      <a class="btn btn-secondary" href="https://www.youtube.com/@wavewarz">Watch on YouTube</a>
+    </div>
+
+    <section aria-labelledby="video-heading">
+      <h2 id="video-heading">Live on YouTube</h2>
+      <div class="video">
+        <iframe
+          src="https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg"
+          title="WaveWarZ live stream on YouTube"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <p class="note">The embed shows the WaveWarZ YouTube channel's live stream when one is running. Use the button above to open the channel on YouTube.</p>
+    </section>
+
+    <p class="status" id="data-status" role="status">Showing saved battle details.</p>
+
+    <nav class="links" aria-label="WaveWarZ links">
+      <a href="https://wavewarz.info/voter-guide">Voter Guide</a>
+      <a href="https://wavewarz.info/battles">Battles</a>
+      <a href="https://wavewarz.info">wavewarz.info</a>
     </nav>
 
     <footer>WaveWarZ is part of The ZAO ecosystem.</footer>
   </main>
 
   <script>
-    document.getElementById("watch").setAttribute("href", STREAM_URL);
+    // Tonight's battle comes from the public calendar endpoint (CORS open).
+    // The HTML above is the fallback if the API is down or the event is missing.
+    var CALENDAR_URL = "https://wavewarz.info/api/public/calendar";
+
+    function setStatus(text) {
+      var el = document.getElementById("data-status");
+      if (el) el.textContent = text;
+    }
+
+    function applyBattle(event) {
+      var title = typeof event.title === "string" ? event.title : "";
+      var names = title.split(" vs ");
+      if (names.length !== 2) return false;
+
+      var h1 = document.getElementById("battle-title");
+      h1.textContent = "";
+      h1.appendChild(document.createTextNode(names[0] + " "));
+      var vs = document.createElement("span");
+      vs.className = "vs";
+      vs.textContent = "vs";
+      h1.appendChild(vs);
+      h1.appendChild(document.createTextNode(" " + names[1]));
+
+      if (typeof event.event_time === "string" && event.event_time.length > 0) {
+        document.getElementById("battle-when").textContent = "Sunday 29 November 2026, " + event.event_time;
+      }
+      if (typeof event.description === "string" && event.description.length > 0) {
+        document.getElementById("battle-line").textContent = event.description;
+      }
+      if (typeof event.flyer_url === "string" && event.flyer_url.indexOf("https://") === 0) {
+        var img = document.getElementById("battle-art");
+        img.src = event.flyer_url;
+        img.alt = title + " battle flyer";
+      }
+      return true;
+    }
+
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+
+    fetch(CALENDAR_URL, { signal: controller ? controller.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var events = data && Array.isArray(data.events) ? data.events : [];
+        var battle = null;
+        for (var i = 0; i < events.length; i++) {
+          if (events[i] && events[i].event_type === "BATTLE" && events[i].event_date === "2026-11-29") {
+            battle = events[i];
+            break;
+          }
+        }
+        if (battle && applyBattle(battle)) {
+          setStatus("Battle details loaded from wavewarz.info.");
+        } else {
+          setStatus("Showing saved battle details.");
+        }
+      })
+      .catch(function () {
+        setStatus("Could not reach wavewarz.info, showing saved battle details.");
+      })
+      .then(function () {
+        if (timer) clearTimeout(timer);
+      });
   </script>
 </body>
 </html>
