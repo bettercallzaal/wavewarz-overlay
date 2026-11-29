@@ -99,6 +99,9 @@
     .video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); }
     .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .note { color: var(--muted); font-size: 0.9rem; margin: 12px 0 0; }
+    .tabs { display: flex; gap: 8px; margin: 0 0 14px; }
+    .tab { font: inherit; font-weight: 600; font-size: 0.9rem; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--blue); background: transparent; color: var(--blue); cursor: pointer; }
+    .tab[aria-pressed="true"] { background: var(--blue); color: var(--bg); }
 
     /* Live */
     .live-card { border-color: rgba(74,222,128,0.6); }
@@ -184,6 +187,8 @@
         <div class="btns">
           <a class="btn primary" href="https://x.com/WaveWarZ">Watch on X</a>
           <a class="btn" href="https://www.youtube.com/@wavewarz">YouTube</a>
+          <a class="btn" href="https://www.twitch.tv/wavewarz">Twitch</a>
+          <a class="btn" href="https://kick.com/wavewarz">Kick</a>
           <a class="btn" href="https://wavewarz.com">Vote on wavewarz.com</a>
         </div>
       </div>
@@ -202,11 +207,16 @@
 
     <div class="label"><span>Watch</span></div>
     <section class="card" id="watch-collapsed">
-      <p class="note" style="margin:0">The player opens here when WaveWarZ goes live. Until then, follow on <a href="https://x.com/WaveWarZ">X</a> or <a href="https://www.youtube.com/@wavewarz">YouTube</a>.</p>
+      <p class="note" style="margin:0">The player opens here when WaveWarZ goes live. Until then, follow on <a href="https://x.com/WaveWarZ">X</a>, <a href="https://www.youtube.com/@wavewarz">YouTube</a>, <a href="https://www.twitch.tv/wavewarz">Twitch</a> or <a href="https://kick.com/wavewarz">Kick</a>.</p>
     </section>
     <section class="card" id="watch-open" hidden>
+      <div class="tabs" role="group" aria-label="Choose where to watch">
+        <button type="button" class="tab" data-src="youtube" aria-pressed="true">YouTube</button>
+        <button type="button" class="tab" data-src="twitch" aria-pressed="false">Twitch</button>
+        <button type="button" class="tab" data-src="kick" aria-pressed="false">Kick</button>
+      </div>
       <div class="video" id="video-box"></div>
-      <p class="note">Live on the WaveWarZ YouTube channel. The X Space and the X stream are on <a href="https://x.com/WaveWarZ">x.com/WaveWarZ</a>.</p>
+      <p class="note">Live on the WaveWarZ channels on <a href="https://www.youtube.com/@wavewarz">YouTube</a>, <a href="https://www.twitch.tv/wavewarz">Twitch</a> and <a href="https://kick.com/wavewarz">Kick</a>. The X Space and the X stream are on <a href="https://x.com/WaveWarZ">x.com/WaveWarZ</a>.</p>
     </section>
 
     <div class="label"><span>How the winner is decided</span></div>
@@ -249,6 +259,8 @@
           <h4>Follow</h4>
           <a href="https://x.com/WaveWarZ">X</a>
           <a href="https://www.youtube.com/@wavewarz">YouTube</a>
+          <a href="https://www.twitch.tv/wavewarz">Twitch</a>
+          <a href="https://kick.com/wavewarz">Kick</a>
           <a href="https://farcaster.xyz/wavewarz">Farcaster</a>
           <a href="https://farcaster.xyz/~/channel/wavewarz">/wavewarz channel</a>
           <a href="https://t.me/wavewarzclipshq">Clippers on Telegram</a>
@@ -332,23 +344,43 @@
       setInterval(tick, 1000);
 
       // Player: collapsed unless a main event is live or we're inside the battle window.
+      // Twitch only plays when every host serving the page is named as a parent.
+      var parents = ["stream.wavewarz.info", "wavewarz-overlay.vercel.app"];
+      if (location.hostname && parents.indexOf(location.hostname) < 0) parents.push(location.hostname);
+      var SOURCES = {
+        youtube: { src: "https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg", title: "WaveWarZ live stream on YouTube" },
+        twitch: { src: "https://player.twitch.tv/?channel=wavewarz&parent=" + parents.join("&parent="), title: "WaveWarZ live stream on Twitch" },
+        kick: { src: "https://player.kick.com/wavewarz", title: "WaveWarZ live stream on Kick" }
+      };
+      var source = "youtube";
       var playerOn = false;
+      function loadSource() {
+        var box = el("video-box");
+        box.textContent = "";
+        var s = SOURCES[source];
+        var f = document.createElement("iframe");
+        f.src = s.src;
+        f.title = s.title;
+        f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+        f.setAttribute("allowfullscreen", "");
+        box.appendChild(f);
+      }
       function setPlayer(on) {
         if (on === playerOn) return;
         playerOn = on;
         el("watch-open").hidden = !on;
         el("watch-collapsed").hidden = on;
-        var box = el("video-box");
-        box.textContent = "";
-        if (on) {
-          var f = document.createElement("iframe");
-          f.src = "https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg";
-          f.title = "WaveWarZ live stream on YouTube";
-          f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
-          f.setAttribute("allowfullscreen", "");
-          box.appendChild(f);
-        }
+        if (on) loadSource(); else el("video-box").textContent = "";
       }
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+        b.addEventListener("click", function () {
+          source = b.getAttribute("data-src");
+          Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (o) {
+            o.setAttribute("aria-pressed", o === b ? "true" : "false");
+          });
+          if (playerOn) loadSource();
+        });
+      });
       function checkPlayer() {
         var ms = new Date() - start;
         setPlayer(isLive || (ms > -10 * 60000 && ms < 4 * 3600000));
