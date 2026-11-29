@@ -41,6 +41,17 @@
       margin: 0 0 12px;
     }
     h2 { font-size: 1.2rem; margin: 0 0 12px; }
+    .panel { background: var(--navy-2); border-radius: 10px; padding: 16px; margin: 0 0 24px; }
+    .panel h2 { margin-bottom: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 24px; }
+    .stat { background: var(--navy-2); border-radius: 10px; padding: 12px; }
+    .stat b { display: block; color: var(--gold); font-size: 1.4rem; }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+    .score { font-size: 1.6rem; font-weight: 700; color: var(--gold); margin: 4px 0 8px; }
+    ol.list, ul.list { margin: 0; padding-left: 20px; }
+    ol.list li, ul.list li { margin: 0 0 6px; }
+    .muted { color: var(--muted); }
+    @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
     .vs { color: var(--gold); }
     .line { color: var(--muted); margin: 0 0 20px; }
     .when {
@@ -144,6 +155,41 @@
           allowfullscreen></iframe>
       </div>
       <p class="note">The embed shows the WaveWarZ YouTube channel's live stream when one is running. Use the button above to open the channel on YouTube.</p>
+    </section>
+
+    <section class="panel" id="live-panel" aria-labelledby="live-heading" hidden>
+      <h2 id="live-heading">Live now</h2>
+      <p class="score" id="live-score"></p>
+      <ul class="list" id="live-rounds"></ul>
+      <p class="muted" id="live-poll"></p>
+    </section>
+
+    <section aria-labelledby="how-heading" class="panel">
+      <h2 id="how-heading">How the winner is decided</h2>
+      <p>Main events are best of 3 rounds. Each round is decided 2 of 3 across three signals: the X poll, the live chart on wavewarz.com, and the judge. Artists play from their own catalogs, and the audience decides.</p>
+      <p class="muted">New here? Start with the <a href="https://wavewarz.info/voter-guide">Voter Guide</a>.</p>
+    </section>
+
+    <h2>WaveWarZ so far</h2>
+    <div class="stats" id="stats">
+      <div class="stat"><b id="st-total">-</b><span>battles</span></div>
+      <div class="stat"><b id="st-main">-</b><span>main event rounds</span></div>
+      <div class="stat"><b id="st-quick">-</b><span>quick battles</span></div>
+      <div class="stat"><b id="st-community">-</b><span>community battles</span></div>
+    </div>
+
+    <section class="panel" aria-labelledby="top-heading">
+      <h2 id="top-heading">Top artists</h2>
+      <ol class="list" id="top-artists"><li class="muted">Loading from wavewarz.info</li></ol>
+      <p class="muted"><a href="https://wavewarz.info/leaderboards">Full leaderboard</a></p>
+    </section>
+
+    <section class="panel" aria-labelledby="sched-heading">
+      <h2 id="sched-heading">Weekly schedule</h2>
+      <ul class="list" id="weekly"><li class="muted">Loading from wavewarz.info</li></ul>
+      <h2>Coming up</h2>
+      <ul class="list" id="upcoming"><li class="muted">Loading from wavewarz.info</li></ul>
+      <p class="muted"><a href="https://wavewarz.info/calendar">Full calendar</a></p>
     </section>
 
     <p class="status" id="data-status" role="status">Showing saved battle details.</p>
@@ -253,6 +299,84 @@
       .then(function () {
         if (timer) clearTimeout(timer);
       });
+  </script>
+
+  <script>
+    // Extra live panels. Every value is set with textContent, and failures leave the fallback text.
+    (function () {
+      var API = "https://wavewarz.info/api/public/";
+      function get(path) {
+        return fetch(API + path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+      function el(id) { return document.getElementById(id); }
+      function li(text) { var x = document.createElement("li"); x.textContent = text; return x; }
+      function fill(list, items) { list.textContent = ""; items.forEach(function (t) { list.appendChild(li(t)); }); }
+      function n(v) { return typeof v === "number" ? v.toLocaleString("en-US") : "-"; }
+
+      get("stats").then(function (d) {
+        var b = d.battles || {};
+        el("st-total").textContent = n(b.total);
+        el("st-main").textContent = n(b.mainBattles);
+        el("st-quick").textContent = n(b.quickBattles);
+        el("st-community").textContent = n(b.communityBattles);
+      }).catch(function () {});
+
+      get("leaderboards/artists?limit=5").then(function (d) {
+        var a = (d.artists || []).slice(0, 5).map(function (x) {
+          return (x.name || "Unknown") + ": " + (x.wins || 0) + " wins, " + (x.losses || 0) + " losses";
+        });
+        if (a.length) fill(el("top-artists"), a);
+      }).catch(function () {});
+
+      get("calendar?limit=20").then(function (d) {
+        var w = (d.weekly || []).map(function (x) {
+          return (x.daysLabel ? x.daysLabel + ", " : "") + (x.event_time || "") + ": " + (x.title || "");
+        });
+        if (w.length) fill(el("weekly"), w);
+        var today = d.today || "";
+        var up = (d.events || []).filter(function (x) { return (x.event_date || "") >= today; })
+          .slice(0, 5).map(function (x) {
+            return x.event_date + (x.event_time ? " " + x.event_time : "") + ": " + (x.title || "");
+          });
+        if (up.length) fill(el("upcoming"), up); else fill(el("upcoming"), ["Nothing else listed yet."]);
+      }).catch(function () {});
+
+      function side(v, e) {
+        if (v === "artist1") return e.artist1 && e.artist1.name;
+        if (v === "artist2") return e.artist2 && e.artist2.name;
+        return null;
+      }
+      function live() {
+        get("events?live=true&limit=1").then(function (d) {
+          var e = (d.events || [])[0];
+          var panel = el("live-panel");
+          if (!e) { panel.hidden = true; return; }
+          panel.hidden = false;
+          var rw = e.roundsWon || {};
+          el("live-score").textContent = (e.artist1 && e.artist1.name || "") + " " + (rw.artist1 || 0) +
+            " : " + (rw.artist2 || 0) + " " + (e.artist2 && e.artist2.name || "");
+          var rounds = (e.rounds || []).map(function (r) {
+            var parts = [];
+            if (side(r.xPollWinner, e)) parts.push("X poll: " + side(r.xPollWinner, e));
+            if (side(r.solVoteWinner, e)) parts.push("chart: " + side(r.solVoteWinner, e));
+            if (side(r.humanJudgeWinner, e)) parts.push("judge: " + side(r.humanJudgeWinner, e));
+            var w = side(r.winnerSide, e);
+            return "Round " + r.roundNumber + (r.live ? " (live)" : "") + (w ? ", won by " + w : "") +
+              (parts.length ? ". " + parts.join(", ") : "");
+          });
+          fill(el("live-rounds"), rounds);
+        }).catch(function () {});
+        get("battles?live=true&limit=1").then(function (d) {
+          var b = (d.battles || [])[0];
+          var f = b && b.factors;
+          el("live-poll").textContent = f && (f.pollVotesArtist1 || f.pollVotesArtist2)
+            ? "X poll so far: " + b.artist1.name + " " + n(f.pollVotesArtist1) + ", " + b.artist2.name + " " + n(f.pollVotesArtist2)
+            : "";
+        }).catch(function () {});
+      }
+      live();
+      setInterval(live, 30000);
+    })();
   </script>
 </body>
 </html>
