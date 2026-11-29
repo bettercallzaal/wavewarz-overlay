@@ -3,256 +3,448 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WaveWarZ Live Battle: Gneric Vibes vs I Man Afrikah</title>
-  <meta name="description" content="WaveWarZ live battle: Gneric Vibes vs I Man Afrikah, Sunday 29 November 2026 at 7:00 PM EST. Watch on X or YouTube.">
+  <title>WaveWarZ Live: Gneric Vibes vs I Man Afrikah</title>
+  <meta name="description" content="Watch WaveWarZ live: Gneric Vibes vs I Man Afrikah, Sunday Nov 29, 7:00 PM EST. Live in X Spaces and streaming on X, YouTube and Twitch.">
+  <meta property="og:title" content="WaveWarZ Live: Gneric Vibes vs I Man Afrikah">
+  <meta property="og:description" content="Sunday Nov 29, 7:00 PM EST. The audience decides the winner.">
+  <meta property="og:image" content="https://dbbhkgrgtfswzqgtwaqf.supabase.co/storage/v1/object/public/flyers/calendar/1795534798985-3e4xlk4mbrp.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0a1628;
-      --navy-2: #12223d;
-      --gold: #f5a623;
-      --text: #f4f6fa;
-      --muted: #b8c2d6;
+      --bg: #070d1a;
+      --card: #0c1527;
+      --line: #1c2a44;
+      --text: #eef2fb;
+      --muted: #93a0b8;
+      --blue: #93b4ff;
+      --blue-2: #b9ceff;
+      --green: #4ade80;
+      --head: "Rajdhani", "Arial Narrow", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
+    html, body { margin: 0; }
     body {
-      background: var(--navy);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(147,180,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147,180,255,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
+      font-family: var(--body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 32px 16px 48px;
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--blue-2); text-decoration: underline; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header.nav { border-bottom: 1px solid var(--line); background: rgba(7,13,26,0.85); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 10; }
+    .nav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+    .logo { height: 34px; width: auto; display: block; }
+    .pill {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--green); border: 1px solid rgba(74,222,128,0.55); border-radius: 999px; padding: 4px 12px; white-space: nowrap;
     }
-    .brand {
-      color: var(--gold);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-size: 0.9rem;
-      margin: 0 0 16px;
-    }
-    h1 {
-      font-size: clamp(1.8rem, 6vw, 2.6rem);
-      line-height: 1.15;
-      margin: 0 0 12px;
-    }
-    h2 { font-size: 1.2rem; margin: 0 0 12px; }
-    .vs { color: var(--gold); }
-    .line { color: var(--muted); margin: 0 0 20px; }
-    .when {
-      background: var(--navy-2);
-      border-left: 4px solid var(--gold);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin: 0 0 20px;
-    }
-    .when strong { display: block; font-size: 1.1rem; }
-    .art {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      margin: 0 0 20px;
-      background: var(--navy-2);
-    }
-    .buttons {
-      display: grid;
-      gap: 12px;
-      margin: 0 0 28px;
-    }
-    .btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 14px 16px;
-      border-radius: 10px;
-    }
-    .btn-primary { background: var(--gold); color: var(--navy); }
-    .btn-secondary { background: var(--navy-2); color: var(--gold); border: 1px solid var(--gold); }
-    .btn:focus-visible, .links a:focus-visible {
-      outline: 3px solid var(--text);
-      outline-offset: 3px;
-    }
-    .video {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 10px;
-      overflow: hidden;
-      margin: 0 0 8px;
-    }
-    .video iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .note { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
-    .status { color: var(--muted); font-size: 0.85rem; margin: 0 0 16px; }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      border-top: 1px solid var(--navy-2);
-      padding-top: 20px;
-      margin-bottom: 28px;
-    }
-    .links a { color: var(--gold); }
-    footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
-    @media (min-width: 600px) {
-      .buttons { grid-template-columns: 1fr 1fr; }
-    }
+    .nav nav { display: flex; gap: 6px; margin-left: auto; overflow-x: auto; }
+    .nav nav a { color: var(--muted); font-weight: 500; font-size: 0.92rem; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+    .nav nav a:hover { color: var(--text); background: var(--card); text-decoration: none; }
+    @media (max-width: 760px) { .nav nav { display: none; } }
+
+    /* Hero */
+    .hero { padding: 48px 0 8px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    h1 { font-family: var(--head); font-weight: 700; font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1; margin: 0; letter-spacing: -0.01em; }
+    h1 .accent { color: var(--blue); }
+    .tagline { color: var(--muted); font-size: 1.15rem; letter-spacing: 0.04em; margin: 12px 0 0; }
+    .tagline b { color: var(--text); letter-spacing: 0.08em; }
+    .status-pill { font-family: var(--mono); color: var(--green); border: 1px solid rgba(74,222,128,0.6); border-radius: 999px; padding: 6px 16px; letter-spacing: 0.14em; font-size: 0.8rem; }
+    .status-pill.live { background: rgba(74,222,128,0.12); }
+    .status-pill .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: 1px; }
+    .status-pill.live .dot { animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) { .status-pill.live .dot { animation: none; } }
+
+    /* Section label */
+    .label { display: flex; align-items: center; gap: 16px; margin: 40px 0 18px; }
+    .label span { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+    .label::after { content: ""; flex: 1; height: 1px; background: var(--line); order: 1; }
+    .label .when { order: 2; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; color: var(--green); border: 1px solid rgba(74,222,128,0.55); border-radius: 6px; padding: 6px 12px; text-transform: uppercase; }
+
+    /* Cards */
+    .card { background: rgba(12,21,39,0.92); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1.05fr 1fr; } }
+    .flyer { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    .flyer img { display: block; width: 100%; height: auto; }
+    .kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.18em; color: var(--blue); text-transform: uppercase; margin: 0 0 10px; }
+    h2 { font-family: var(--head); font-weight: 700; font-size: clamp(1.7rem, 3.6vw, 2.3rem); line-height: 1.1; margin: 0 0 14px; }
+    h3 { font-family: var(--head); font-weight: 700; font-size: 1.35rem; margin: 0 0 12px; }
+    .desc { color: #c8d1e3; font-size: 1.05rem; margin: 0 0 20px; }
+    ul.meta { list-style: none; padding: 0; margin: 0 0 24px; color: var(--muted); }
+    ul.meta li::before { content: "\2022"; color: var(--muted); margin-right: 8px; }
+    .countdown { font-family: var(--head); font-size: 1.6rem; font-weight: 700; color: var(--green); margin: 0 0 22px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; padding: 13px 22px; border-radius: 12px; border: 1px solid var(--blue); color: var(--blue); }
+    .btn:hover { text-decoration: none; color: var(--bg); background: var(--blue); }
+    .btn.primary { background: var(--blue); color: var(--bg); }
+    .btn.primary:hover { background: var(--blue-2); }
+
+    /* Video */
+    .video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .note { color: var(--muted); font-size: 0.9rem; margin: 12px 0 0; }
+
+    /* Live */
+    .live-card { border-color: rgba(74,222,128,0.6); }
+    .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 6px 0 18px; text-align: center; }
+    .score .name { font-family: var(--head); font-weight: 700; font-size: 1.4rem; }
+    .score .num { font-family: var(--head); font-weight: 700; font-size: 3rem; color: var(--green); line-height: 1; }
+    .rounds { display: grid; gap: 10px; }
+    .round { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; }
+    .round b { font-family: var(--head); font-size: 1.1rem; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { background: rgba(12,21,39,0.92); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .stat b { display: block; font-family: var(--head); font-size: 2.2rem; line-height: 1; color: var(--text); }
+    .stat span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+    /* Lists */
+    ol.rank, ul.plain { list-style: none; padding: 0; margin: 0; }
+    ol.rank li, ul.plain li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    ol.rank li:last-child, ul.plain li:last-child { border-bottom: 0; }
+    ol.rank .pos { font-family: var(--mono); color: var(--blue); margin-right: 10px; }
+    .right { color: var(--muted); font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+    .more { margin: 14px 0 0; font-size: 0.92rem; }
+
+    /* How */
+    .steps { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step .n { font-family: var(--mono); color: var(--green); font-size: 0.8rem; letter-spacing: 0.14em; }
+
+    /* Footer links */
+    footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 40px 0 56px; }
+    .foot { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .foot h4 { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; font-weight: 500; }
+    .foot a { display: block; padding: 4px 0; }
+    .small { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <p class="brand">WaveWarZ</p>
-
-    <h1 id="battle-title">Gneric Vibes <span class="vs">vs</span> I Man Afrikah</h1>
-
-    <div class="when">
-      <strong id="battle-when">Sunday 29 November 2026, 7:00 PM EST</strong>
-    </div>
-
-    <p class="line" id="battle-line">Live in X Spaces and streaming on X, YouTube and Twitch. Artists compete with their catalogs, while the audience determines the winner.</p>
-
-    <img class="art" id="battle-art"
-         src="https://dbbhkgrgtfswzqgtwaqf.supabase.co/storage/v1/object/public/flyers/calendar/1795534798985-3e4xlk4mbrp.jpg"
-         alt="Gneric Vibes vs I Man Afrikah battle flyer">
-
-    <div class="buttons">
-      <a class="btn btn-primary" href="https://x.com/WaveWarZ">Watch on X</a>
-      <a class="btn btn-secondary" href="https://www.youtube.com/@wavewarz">Watch on YouTube</a>
-      <a class="btn btn-secondary" href="https://wavewarz.com">Vote at wavewarz.com</a>
-    </div>
-
-    <section aria-labelledby="video-heading">
-      <h2 id="video-heading">Live on YouTube</h2>
-      <div class="video">
-        <iframe
-          src="https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg"
-          title="WaveWarZ live stream on YouTube"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      </div>
-      <p class="note">The embed shows the WaveWarZ YouTube channel's live stream when one is running. Use the button above to open the channel on YouTube.</p>
-    </section>
-
-    <p class="status" id="data-status" role="status">Showing saved battle details.</p>
-
-    <section aria-labelledby="links-heading">
-      <h2 id="links-heading">Follow WaveWarZ</h2>
-      <nav class="links" aria-label="WaveWarZ socials">
-        <a href="https://x.com/WaveWarZ">X</a>
-        <a href="https://www.youtube.com/@wavewarz">YouTube</a>
-        <a href="https://farcaster.xyz/wavewarz">Farcaster</a>
-        <a href="https://farcaster.xyz/~/channel/wavewarz">/wavewarz channel</a>
-        <a href="https://t.me/wavewarzclipshq">Clippers on Telegram</a>
-      </nav>
-
-      <h2>Explore</h2>
-      <nav class="links" aria-label="WaveWarZ pages">
-        <a href="https://wavewarz.com">wavewarz.com</a>
-        <a href="https://wavewarz.info">WaveWarZ Intelligence</a>
-        <a href="https://wavewarz.info/voter-guide">Voter Guide</a>
+  <header class="nav">
+    <div class="wrap">
+      <a href="https://wavewarz.info" aria-label="WaveWarZ Intelligence">
+        <img class="logo" src="https://wavewarz.com/images/battles/WaveWarZLogoFinal.PNG" alt="WaveWarZ">
+      </a>
+      <span class="pill">Live stream</span>
+      <nav aria-label="WaveWarZ">
         <a href="https://wavewarz.info/battles">Battles</a>
         <a href="https://wavewarz.info/calendar">Calendar</a>
         <a href="https://wavewarz.info/leaderboards">Leaderboards</a>
-        <a href="https://wavewarz.info/leaderboards/songs">Top songs</a>
-        <a href="https://wavewarz.info/benefits">Benefits</a>
-        <a href="https://wavewarz.info/wavid">WavID</a>
-        <a href="https://wavewarz.info/blog">Blog</a>
-        <a href="https://claim.wavewarz.info">Claim</a>
-        <a href="https://merch.wavewarz.info">Merch</a>
-        <a href="https://wavewarz.info/api-docs">API</a>
+        <a href="https://wavewarz.info/voter-guide">Voter Guide</a>
+        <a href="https://wavewarz.com">wavewarz.com</a>
       </nav>
+    </div>
+  </header>
 
-      <h2>The ZAO</h2>
-      <nav class="links" aria-label="The ZAO links">
-        <a href="https://thezao.com">thezao.com</a>
-        <a href="https://zabal.thezao.com">ZABAL</a>
-        <a href="https://farcaster.xyz/~/channel/zao">/zao channel</a>
-      </nav>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>WaveWarZ <span class="accent">Live</span></h1>
+        <p class="tagline">Back music, not memes. <b>THE AUDIENCE DECIDES.</b></p>
+      </div>
+      <span class="status-pill" id="status-pill"><span class="dot"></span><span id="status-text">TONIGHT</span></span>
     </section>
 
-    <footer>WaveWarZ is part of The ZAO ecosystem.</footer>
+    <div class="label"><span>Battle</span><span class="when" id="battle-when">Sun, Nov 29 &middot; 7:00 PM EST</span></div>
+
+    <section class="grid-2">
+      <div class="flyer">
+        <img id="battle-art"
+             src="https://dbbhkgrgtfswzqgtwaqf.supabase.co/storage/v1/object/public/flyers/calendar/1795534798985-3e4xlk4mbrp.jpg"
+             alt="Gneric Vibes vs I Man Afrikah battle flyer">
+      </div>
+      <div class="card">
+        <p class="kicker">Battle</p>
+        <h2 id="battle-title">Gneric Vibes vs I Man Afrikah</h2>
+        <p class="desc" id="battle-line">Live in X Spaces and streaming on X, YouTube and Twitch. Artists compete with their catalogs, while the audience determines the winner.</p>
+        <ul class="meta">
+          <li id="battle-meta-when">Sun, Nov 29 at 7:00 PM EST</li>
+          <li>Main event, best of 3 rounds</li>
+        </ul>
+        <p class="countdown" id="countdown" aria-live="polite"></p>
+        <div class="btns">
+          <a class="btn primary" href="https://x.com/WaveWarZ">Watch on X</a>
+          <a class="btn" href="https://www.youtube.com/@wavewarz">YouTube</a>
+          <a class="btn" href="https://wavewarz.com">Vote on wavewarz.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card live-card" id="live-panel" style="margin-top:24px" hidden aria-labelledby="live-heading">
+      <p class="kicker" id="live-heading">Live now</p>
+      <div class="score">
+        <span class="name" id="live-a1"></span>
+        <span><span class="num" id="live-s1">0</span> <span class="num" style="color:var(--muted)">:</span> <span class="num" id="live-s2">0</span></span>
+        <span class="name" id="live-a2"></span>
+      </div>
+      <div class="rounds" id="live-rounds"></div>
+      <p class="note" id="live-poll"></p>
+    </section>
+
+    <div class="label"><span>Watch</span></div>
+    <section class="card">
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/live_stream?channel=UCD3ihCHvmIVqtlk_vNGF-Pg"
+                title="WaveWarZ live stream on YouTube"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="note">This player shows the WaveWarZ YouTube live stream when one is running. The X Space and the X stream are on <a href="https://x.com/WaveWarZ">x.com/WaveWarZ</a>.</p>
+    </section>
+
+    <div class="label"><span>How the winner is decided</span></div>
+    <section class="steps">
+      <div class="card step"><p class="n">01</p><h3>Three signals</h3><p class="desc">Each round is decided 2 of 3: the X poll, the live chart on wavewarz.com, and the judge.</p></div>
+      <div class="card step"><p class="n">02</p><h3>Best of 3</h3><p class="desc">Main events run three rounds. Win two and you take the battle.</p></div>
+      <div class="card step"><p class="n">03</p><h3>Join in</h3><p class="desc">New here? The <a href="https://wavewarz.info/voter-guide">Voter Guide</a> walks you through taking part.</p></div>
+    </section>
+
+    <div class="label"><span>WaveWarZ so far</span></div>
+    <section class="stats">
+      <div class="stat"><b id="st-total">&ndash;</b><span>Battles</span></div>
+      <div class="stat"><b id="st-main">&ndash;</b><span>Main event rounds</span></div>
+      <div class="stat"><b id="st-quick">&ndash;</b><span>Quick battles</span></div>
+      <div class="stat"><b id="st-community">&ndash;</b><span>Community battles</span></div>
+    </section>
+
+    <section class="grid-2" style="margin-top:24px">
+      <div class="card">
+        <p class="kicker">Leaderboard</p>
+        <h3>Top artists</h3>
+        <ol class="rank" id="top-artists"><li class="right">Loading from wavewarz.info</li></ol>
+        <p class="more"><a href="https://wavewarz.info/leaderboards">Full leaderboard</a> &middot; <a href="https://wavewarz.info/leaderboards/songs">Top songs</a></p>
+      </div>
+      <div class="card">
+        <p class="kicker">Calendar</p>
+        <h3>Coming up</h3>
+        <ul class="plain" id="upcoming"><li class="right">Loading from wavewarz.info</li></ul>
+        <h3 style="margin-top:20px">Every week</h3>
+        <ul class="plain" id="weekly"><li class="right">Loading from wavewarz.info</li></ul>
+        <p class="more"><a href="https://wavewarz.info/calendar">Full calendar</a></p>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <h4>Follow</h4>
+          <a href="https://x.com/WaveWarZ">X</a>
+          <a href="https://www.youtube.com/@wavewarz">YouTube</a>
+          <a href="https://farcaster.xyz/wavewarz">Farcaster</a>
+          <a href="https://farcaster.xyz/~/channel/wavewarz">/wavewarz channel</a>
+          <a href="https://t.me/wavewarzclipshq">Clippers on Telegram</a>
+        </div>
+        <div>
+          <h4>WaveWarZ</h4>
+          <a href="https://wavewarz.com">wavewarz.com</a>
+          <a href="https://wavewarz.info">WaveWarZ Intelligence</a>
+          <a href="https://wavewarz.info/battles">Battles</a>
+          <a href="https://wavewarz.info/benefits">Benefits</a>
+          <a href="https://wavewarz.info/wavid">WavID</a>
+          <a href="https://wavewarz.info/blog">Blog</a>
+        </div>
+        <div>
+          <h4>More</h4>
+          <a href="https://claim.wavewarz.info">Claim</a>
+          <a href="https://merch.wavewarz.info">Merch</a>
+          <a href="https://wavewarz.info/api-docs">API</a>
+        </div>
+        <div>
+          <h4>The ZAO</h4>
+          <a href="https://thezao.com">thezao.com</a>
+          <a href="https://zabal.thezao.com">ZABAL</a>
+          <a href="https://farcaster.xyz/~/channel/zao">/zao channel</a>
+        </div>
+      </div>
+      <p class="small" id="data-status">Battle details are saved on this page and refresh from wavewarz.info.</p>
+    </div>
+  </footer>
+
   <script>
-    // Tonight's battle comes from the public calendar endpoint (CORS open).
-    // The HTML above is the fallback if the API is down or the event is missing.
-    var CALENDAR_URL = "https://wavewarz.info/api/public/calendar";
+    (function () {
+      var API = "https://wavewarz.info/api/public/";
+      // Saved start time: Sun Nov 29, 7:00 PM EST = 2026-11-30T00:00:00Z.
+      var start = new Date("2026-11-30T00:00:00Z");
+      var isLive = false;
 
-    function setStatus(text) {
-      var el = document.getElementById("data-status");
-      if (el) el.textContent = text;
-    }
-
-    function applyBattle(event) {
-      var title = typeof event.title === "string" ? event.title : "";
-      var names = title.split(" vs ");
-      if (names.length !== 2) return false;
-
-      var h1 = document.getElementById("battle-title");
-      h1.textContent = "";
-      h1.appendChild(document.createTextNode(names[0] + " "));
-      var vs = document.createElement("span");
-      vs.className = "vs";
-      vs.textContent = "vs";
-      h1.appendChild(vs);
-      h1.appendChild(document.createTextNode(" " + names[1]));
-
-      if (typeof event.event_time === "string" && event.event_time.length > 0) {
-        document.getElementById("battle-when").textContent = "Sunday 29 November 2026, " + event.event_time;
+      function el(id) { return document.getElementById(id); }
+      function get(path) {
+        var c = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var t = c ? setTimeout(function () { c.abort(); }, 8000) : null;
+        return fetch(API + path, { signal: c ? c.signal : undefined }).then(function (r) {
+          if (t) clearTimeout(t);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
       }
-      if (typeof event.description === "string" && event.description.length > 0) {
-        document.getElementById("battle-line").textContent = event.description;
+      function n(v) { var x = Number(v); return isFinite(x) ? x.toLocaleString("en-US") : "–"; }
+      function row(list, left, right) {
+        var li = document.createElement("li");
+        var a = document.createElement("span"); a.textContent = left; li.appendChild(a);
+        if (right) { var b = document.createElement("span"); b.className = "right"; b.textContent = right; li.appendChild(b); }
+        list.appendChild(li);
+        return li;
       }
-      if (typeof event.flyer_url === "string" && event.flyer_url.indexOf("https://") === 0) {
-        var img = document.getElementById("battle-art");
-        img.src = event.flyer_url;
-        img.alt = title + " battle flyer";
+
+      // Countdown and status pill
+      function tick() {
+        var ms = start - new Date();
+        var pill = el("status-pill");
+        if (isLive) {
+          el("countdown").textContent = "Live now";
+          el("status-text").textContent = "LIVE";
+          pill.classList.add("live");
+          return;
+        }
+        pill.classList.remove("live");
+        if (ms > 0) {
+          var h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+          el("countdown").textContent = "Starts in " + (h ? h + "h " : "") + m + "m " + (h ? "" : s + "s");
+          el("status-text").textContent = "TONIGHT";
+        } else if (ms > -3 * 3600000) {
+          el("countdown").textContent = "Starting now";
+          el("status-text").textContent = "STARTING";
+        } else {
+          el("countdown").textContent = "This battle has ended. Results are on wavewarz.info.";
+          el("status-text").textContent = "ENDED";
+        }
       }
-      return true;
-    }
+      tick();
+      setInterval(tick, 1000);
 
-    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
-
-    fetch(CALENDAR_URL, { signal: controller ? controller.signal : undefined })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        var events = data && Array.isArray(data.events) ? data.events : [];
+      // Tonight's battle from the calendar, plus upcoming and weekly
+      function parseStart(ev) {
+        var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(ev.event_time || "");
+        if (!m || !/^\d{4}-\d{2}-\d{2}$/.test(ev.event_date || "")) return null;
+        var h = Number(m[1]) % 12 + (m[3].toUpperCase() === "PM" ? 12 : 0);
+        // Calendar timezone is America/New_York; in late Nov that is UTC-5.
+        return new Date(ev.event_date + "T" + String(h).padStart(2, "0") + ":" + m[2] + ":00-05:00");
+      }
+      function applyBattle(ev) {
+        var title = typeof ev.title === "string" ? ev.title : "";
+        if (title.split(" vs ").length !== 2) return;
+        el("battle-title").textContent = title;
+        document.title = "WaveWarZ Live: " + title;
+        if (typeof ev.description === "string" && ev.description) el("battle-line").textContent = ev.description;
+        if (typeof ev.flyer_url === "string" && ev.flyer_url.indexOf("https://") === 0) {
+          el("battle-art").src = ev.flyer_url;
+          el("battle-art").alt = title + " battle flyer";
+        }
+        var d = parseStart(ev);
+        if (d && !isNaN(d)) {
+          start = d;
+          var label = d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+          el("battle-meta-when").textContent = label.replace(/, (\d+:)/, " at $1") + " EST";
+          el("battle-when").textContent = label.replace(/, (\d+:)/, " · $1").toUpperCase() + " EST";
+        }
+        tick();
+      }
+      get("calendar?limit=30").then(function (d) {
+        var today = d.today || "2026-11-29";
+        var events = Array.isArray(d.events) ? d.events : [];
         var battle = null;
         for (var i = 0; i < events.length; i++) {
-          if (events[i] && events[i].event_type === "BATTLE" && events[i].event_date === "2026-11-29") {
-            battle = events[i];
-            break;
-          }
+          if (events[i] && events[i].event_type === "BATTLE" && events[i].event_date === today) { battle = events[i]; break; }
         }
-        if (battle && applyBattle(battle)) {
-          setStatus("Battle details loaded from wavewarz.info.");
-        } else {
-          setStatus("Showing saved battle details.");
-        }
-      })
-      .catch(function () {
-        setStatus("Could not reach wavewarz.info, showing saved battle details.");
-      })
-      .then(function () {
-        if (timer) clearTimeout(timer);
+        if (battle) applyBattle(battle);
+        var up = el("upcoming"); up.textContent = "";
+        events.filter(function (x) { return x && (x.event_date || "") >= today && x !== battle; }).slice(0, 5)
+          .forEach(function (x) { row(up, x.title || "Event", (x.event_date || "").slice(5).replace("-", "/") + (x.event_time ? " " + x.event_time : "")); });
+        if (!up.children.length) row(up, "Nothing else listed yet", "");
+        var wk = el("weekly"); wk.textContent = "";
+        (Array.isArray(d.weekly) ? d.weekly : []).forEach(function (x) { row(wk, x.title || "", (x.daysLabel || "") + (x.event_time ? " " + x.event_time : "")); });
+        if (!wk.children.length) row(wk, "See the full calendar", "");
+        el("data-status").textContent = "Battle details loaded live from wavewarz.info.";
+      }).catch(function () {
+        el("data-status").textContent = "Could not reach wavewarz.info, so this page shows saved battle details.";
+        el("upcoming").textContent = ""; row(el("upcoming"), "See the full calendar", "");
+        el("weekly").textContent = ""; row(el("weekly"), "See the full calendar", "");
       });
+
+      // Battle counts (no SOL amounts or prices)
+      get("stats").then(function (d) {
+        var b = d.battles || {};
+        el("st-total").textContent = n(b.total);
+        el("st-main").textContent = n(b.mainBattles);
+        el("st-quick").textContent = n(b.quickBattles);
+        el("st-community").textContent = n(b.communityBattles);
+      }).catch(function () {});
+
+      // Top artists by wins and losses only
+      get("leaderboards/artists?limit=5").then(function (d) {
+        var list = el("top-artists"); list.textContent = "";
+        (d.artists || []).slice(0, 5).forEach(function (x, i) {
+          var li = row(list, x.name || "Unknown", (x.wins || 0) + "W " + (x.losses || 0) + "L");
+          var pos = document.createElement("span"); pos.className = "pos"; pos.textContent = String(i + 1).padStart(2, "0");
+          li.firstChild.insertBefore(pos, li.firstChild.firstChild);
+        });
+        if (!list.children.length) row(list, "See the full leaderboard", "");
+      }).catch(function () { el("top-artists").textContent = ""; row(el("top-artists"), "See the full leaderboard", ""); });
+
+      // Live main event
+      function sideName(v, e) {
+        if (v === "artist1") return e.artist1 && e.artist1.name;
+        if (v === "artist2") return e.artist2 && e.artist2.name;
+        return null;
+      }
+      function live() {
+        get("events?live=true&limit=1").then(function (d) {
+          var e = (d.events || [])[0];
+          isLive = !!e;
+          el("live-panel").hidden = !e;
+          tick();
+          if (!e) return;
+          var rw = e.roundsWon || {};
+          el("live-a1").textContent = (e.artist1 && e.artist1.name) || "";
+          el("live-a2").textContent = (e.artist2 && e.artist2.name) || "";
+          el("live-s1").textContent = String(rw.artist1 || 0);
+          el("live-s2").textContent = String(rw.artist2 || 0);
+          var box = el("live-rounds"); box.textContent = "";
+          (e.rounds || []).forEach(function (r) {
+            var div = document.createElement("div"); div.className = "round";
+            var b = document.createElement("b");
+            var w = sideName(r.winnerSide, e);
+            b.textContent = "Round " + r.roundNumber + (r.live ? " (live)" : w ? ": " + w : "");
+            div.appendChild(b);
+            var parts = [];
+            if (sideName(r.xPollWinner, e)) parts.push("X poll: " + sideName(r.xPollWinner, e));
+            if (sideName(r.solVoteWinner, e)) parts.push("Chart: " + sideName(r.solVoteWinner, e));
+            if (sideName(r.humanJudgeWinner, e)) parts.push("Judge: " + sideName(r.humanJudgeWinner, e));
+            if (parts.length) { var p = document.createElement("div"); p.className = "right"; p.textContent = parts.join("  ·  "); div.appendChild(p); }
+            box.appendChild(div);
+          });
+        }).catch(function () {});
+        get("battles?live=true&limit=1").then(function (d) {
+          var b = (d.battles || [])[0], f = b && b.factors;
+          el("live-poll").textContent = f && (f.pollVotesArtist1 || f.pollVotesArtist2)
+            ? "X poll so far: " + b.artist1.name + " " + n(f.pollVotesArtist1) + ", " + b.artist2.name + " " + n(f.pollVotesArtist2)
+            : "";
+        }).catch(function () {});
+      }
+      live();
+      setInterval(live, 30000);
+    })();
   </script>
 </body>
 </html>
